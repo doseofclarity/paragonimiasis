@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paragonimiasis Study Guide | Lung Fluke Infection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        .transition-all { transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 300ms; }
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        
+        .recall-mode .reveal-text {
+            background-color: #cbd5e1;
+            color: transparent;
+            border-radius: 4px;
+            padding: 0 6px;
+            cursor: pointer;
+            user-select: none;
+            transition: background-color 0.3s, color 0.3s;
+            box-shadow: inset 0 0 0 1px #94a3b8;
+        }
+        .recall-mode .reveal-text:hover, .recall-mode .reveal-text.revealed {
+            background-color: #fde047;
+            color: #1e293b;
+            box-shadow: none;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(22, 78, 99, 0.5); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(22, 78, 99, 0.8); }
+        .content-section { animation: fadeIn 0.4s ease-in-out; }
+        .locked-section { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        theme: {
+                            light: '#ecfeff',
+                            DEFAULT: '#0891b2',
+                            dark: '#164e63',
+                            accent: '#f59e0b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 h-screen flex flex-col md:flex-row font-sans text-slate-800 overflow-hidden">
+
+    <!-- Mobile Header -->
+    <div class="md:hidden bg-theme-dark text-white p-4 flex justify-between items-center shadow-md z-20 shrink-0">
+        <h1 class="font-bold text-lg"><i class="fa-solid fa-lungs mr-2 text-theme-accent"></i> Paragonimiasis</h1>
+        <button onclick="toggleMobileMenu()" class="text-white focus:outline-none">
+            <i class="fa-solid fa-bars text-2xl"></i>
+        </button>
+    </div>
+
+    <!-- Sidebar -->
+    <nav id="sidebar" class="hidden md:flex flex-col w-full md:w-72 bg-white shadow-2xl h-full absolute md:relative z-30 transition-transform duration-300 shrink-0 border-r border-slate-200">
+        <div class="p-6 bg-gradient-to-br from-slate-900 to-theme-dark text-white hidden md:block shrink-0">
+            <h1 class="font-black text-2xl tracking-wide"><i class="fa-solid fa-lungs text-theme-accent mr-2"></i> PHN Review</h1>
+            <p class="text-sm text-cyan-100 mt-1 font-medium">Paragonimiasis Module</p>
+        </div>
+        <div class="flex-1 overflow-y-auto py-4">
+            <ul class="space-y-1 text-sm font-medium">
+                <li><button onclick="showSection('home')" id="btn-home" class="nav-btn w-full text-left px-6 py-3 bg-theme-light text-theme-dark border-r-4 border-theme-dark transition-colors"><i class="fa-solid fa-house w-6 nav-icon"></i> Module Overview</button></li>
+                <li><button onclick="showSection('intro')" id="btn-intro" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-fish w-6 nav-icon hidden text-cyan-600"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Agent & Transmission</button></li>
+                <li><button onclick="showSection('clinical')" id="btn-clinical" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-lungs w-6 nav-icon hidden text-amber-700"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Clinical Manifestations</button></li>
+                <li><button onclick="showSection('complications')" id="btn-complications" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-brain w-6 nav-icon hidden text-red-600"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Complications</button></li>
+                <li><button onclick="showSection('prevention')" id="btn-prevention" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-utensils w-6 nav-icon hidden text-emerald-600"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Prevention & Nursing Care</button></li>
+                <li><button onclick="showSection('final_quiz_sec')" id="btn-final_quiz_sec" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors border-t border-slate-200 mt-2 locked-section"><i class="fa-solid fa-trophy w-6 text-amber-500 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Final Checkpoint</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 h-full overflow-y-auto bg-slate-100 relative w-full">
+        
+        <!-- Active Recall Toggle -->
+        <div class="fixed bottom-6 right-4 md:bottom-auto md:top-4 md:right-8 z-40 flex items-center bg-white/90 backdrop-blur px-4 py-3 rounded-full shadow-lg border border-slate-200 cursor-pointer hover:bg-slate-50 transition-colors" onclick="toggleRecallMode()">
+            <span class="mr-3 text-sm font-bold text-slate-700 hidden md:inline"><i class="fa-solid fa-brain text-theme-accent mr-1"></i> Active Recall</span>
+            <span class="mr-3 text-sm font-bold text-slate-700 md:hidden"><i class="fa-solid fa-brain text-theme-accent"></i></span>
+            <button id="recall-toggle" class="w-12 h-6 bg-slate-300 rounded-full relative transition-colors duration-300 focus:outline-none shadow-inner pointer-events-none">
+                <div id="recall-knob" class="w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5 transition-transform duration-300 shadow"></div>
+            </button>
+        </div>
+
+        <div class="p-4 md:p-8 max-w-6xl mx-auto pb-32">
+
+            <!-- OVERVIEW SECTION -->
+            <section id="home" class="content-section flex flex-col items-center justify-center min-h-[80vh] text-center block">
+                <div class="bg-gradient-to-br from-slate-900 via-theme-dark to-cyan-800 text-white rounded-3xl shadow-2xl p-10 md:p-16 w-full relative overflow-hidden">
+                    <div class="absolute top-0 right-0 -mt-10 -mr-10 text-white opacity-5 pointer-events-none">
+                        <i class="fa-solid fa-lungs text-[20rem]"></i>
+                    </div>
+                    <div class="relative z-10">
+                        <div class="bg-white/10 backdrop-blur-sm inline-block p-4 rounded-full text-theme-accent mb-6 shadow-sm border border-white/20">
+                            <i class="fa-solid fa-crab text-5xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-cyan-200 mb-2 uppercase tracking-widest">Neglected Tropical Disease</h3>
+                        <h1 class="text-5xl md:text-7xl font-black text-white mb-6 leading-tight drop-shadow-md">
+                            Paragonimiasis<br/><span class="text-3xl md:text-5xl text-cyan-300">(Lung Fluke Infection)</span>
+                        </h1>
+                        <div class="bg-white/10 backdrop-blur inline-block px-6 py-3 rounded-full mb-10 border border-white/20">
+                            <p class="text-lg text-white font-medium">"The great mimicker of PTB – often misdiagnosed, but curable."</p>
+                        </div>
+                        <br/>
+                        <button onclick="unlockFirstSection()" class="bg-theme-accent hover:bg-amber-400 text-slate-900 font-black py-4 px-10 rounded-full shadow-xl transition-transform hover:scale-105 text-lg flex items-center mx-auto focus:outline-none">
+                            Start Module <i class="fa-solid fa-arrow-right ml-3"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AGENT & TRANSMISSION -->
+            <section id="intro" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 flex items-center border-b-2 border-cyan-600 pb-3">
+                        <i class="fa-solid fa-microscope text-cyan-600 mr-4"></i> Agent & Transmission
+                    </h2>
+                    <div class="grid md:grid-cols-2 gap-6 mb-8">
+                        <div class="bg-cyan-50 border border-cyan-100 p-5 rounded-xl shadow-sm">
+                            <h3 class="text-xl font-bold text-cyan-900 mb-3 border-b border-cyan-200 pb-2">The Parasite</h3>
+                            <ul class="space-y-3 text-slate-700 font-medium">
+                                <li><i class="fa-solid fa-bug text-cyan-600 mr-2"></i> <strong>Pathogen:</strong> <span class="reveal-text font-bold text-cyan-800">Paragonimus westermani</span> (lung fluke), also <span class="reveal-text">P. siamensis</span>.</li>
+                                <li><i class="fa-solid fa-fish text-cyan-600 mr-2"></i> <strong>Intermediate Hosts:</strong> 
+                                    <ul class="list-disc pl-8 mt-1 text-sm space-y-1">
+                                        <li>1st: <span class="reveal-text font-bold">Freshwater snail (Antemelania asperata)</span></li>
+                                        <li>2nd: <span class="reveal-text font-bold">Crabs (Sundathelpusa philippina)</span> & crayfish</li>
+                                    </ul>
+                                </li>
+                                <li><i class="fa-solid fa-dog text-cyan-600 mr-2"></i> <strong>Reservoir Hosts:</strong> <span class="reveal-text">Cats, dogs, rats, pigs, wild animals</span>.</li>
+                                <li><i class="fa-solid fa-hourglass-half text-cyan-600 mr-2"></i> <strong>Incubation Period:</strong> <span class="reveal-text font-bold">2 to 3 months</span> (range weeks to years).</li>
+                            </ul>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 p-5 rounded-xl shadow-sm flex flex-col justify-center">
+                            <h3 class="text-xl font-bold text-slate-800 mb-3 border-b border-slate-200 pb-2">Transmission Dynamics</h3>
+                            <p class="text-slate-700 mb-3 text-sm">Infection occurs after ingestion of <span class="reveal-text font-bold text-red-600">raw or undercooked freshwater crabs/crayfish</span> containing the infective metacercariae. The larvae excyst, penetrate the intestinal wall, migrate to the lungs, and mature into adult flukes.</p>
+                            <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-inner">
+                                <p class="text-sm font-bold text-theme-dark"><i class="fa-solid fa-route mr-1"></i> Fecal-Oral / Food-borne route</p>
+                                <p class="text-xs text-slate-600">Humans acquire infection by eating infected crabs raw, pickled, or insufficiently cooked (e.g., "kulawo" or raw crab salad).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Flip Card: Life Cycle Highlights -->
+                    <div class="group h-44 w-full md:w-2/3 mx-auto cursor-pointer perspective-1000 mb-8">
+                        <div class="relative h-full w-full transition-all duration-500 transform-style-3d group-hover:rotate-y-180">
+                            <div class="absolute h-full w-full bg-slate-50 border-2 border-slate-300 rounded-xl shadow-md flex flex-col items-center justify-center backface-hidden">
+                                <p class="text-sm font-bold text-slate-600 uppercase tracking-widest mb-1"><i class="fa-solid fa-rotate-right mr-2"></i> Flip me</p>
+                                <h3 class="text-3xl font-black text-theme-dark tracking-wide mt-2">Life Cycle</h3>
+                                <p class="text-xs text-slate-500 mt-3 animate-pulse">(Hover or Tap)</p>
+                            </div>
+                            <div class="absolute h-full w-full bg-theme-dark text-white rounded-xl shadow-lg flex flex-col items-center justify-center p-4 text-center backface-hidden rotate-y-180">
+                                <p class="font-bold text-md leading-relaxed">
+                                    <span class="text-theme-accent font-black">1.</span> Eggs in sputum/feces → water → miracidium → snail (1st host) → cercariae → <br>
+                                    <span class="text-theme-accent font-black">2.</span> Cercariae infect crabs (2nd host) → encyst as metacercariae → <br>
+                                    <span class="text-theme-accent font-black">3.</span> Human eats raw crab → excyst → migrate to lungs → mature adults (5-10 years)
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="openQuiz('intro')" class="w-full bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 transition-colors flex items-center justify-center text-lg"><i class="fa-solid fa-list-check mr-3 text-2xl text-theme-accent"></i> Take Quiz to Unlock Next Section</button>
+                </div>
+            </section>
+
+            <!-- CLINICAL MANIFESTATIONS -->
+            <section id="clinical" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 flex items-center border-b-2 border-amber-600 pb-3">
+                        <i class="fa-solid fa-lungs text-amber-700 mr-4"></i> Clinical Manifestations
+                    </h2>
+                    <p class="text-lg text-slate-600 mb-6 font-medium">Paragonimiasis primarily affects the lungs, causing chronic inflammatory reaction. Symptoms often mimic pulmonary tuberculosis, leading to misdiagnosis.</p>
+                    <div class="space-y-6 mb-10">
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="bg-amber-50 border border-amber-200 rounded-xl p-5 shadow-sm">
+                                <div class="text-amber-700 mb-3"><i class="fa-solid fa-droplet text-4xl"></i></div>
+                                <h3 class="text-lg font-black text-amber-900 mb-1">1. Chronic Cough & Hemoptysis</h3>
+                                <p class="text-sm font-bold text-slate-800 mb-2">"Rusty sputum"</p>
+                                <p class="text-xs text-slate-700">Persistent productive cough with <span class="reveal-text font-bold text-red-600">brownish or blood-streaked sputum</span> (characteristic "iron-filing" appearance due to eggs).</p>
+                            </div>
+                            <div class="bg-red-50 border border-red-200 rounded-xl p-5 shadow-sm">
+                                <div class="text-red-500 mb-3"><i class="fa-solid fa-arrow-right-to-bracket text-4xl"></i></div>
+                                <h3 class="text-lg font-black text-red-900 mb-1">2. Chest Pain & Dyspnea</h3>
+                                <p class="text-sm font-bold text-slate-800 mb-2">Pleuritic pain</p>
+                                <p class="text-xs text-slate-700">Sharp chest pain worsened by breathing, often accompanied by fever, malaise, and shortness of breath.</p>
+                            </div>
+                            <div class="bg-orange-50 border border-orange-200 rounded-xl p-5 shadow-sm">
+                                <div class="text-orange-500 mb-3"><i class="fa-solid fa-temperature-arrow-up text-4xl"></i></div>
+                                <h3 class="text-lg font-black text-orange-900 mb-1">3. Systemic & Extrapulmonary</h3>
+                                <p class="text-sm font-bold text-slate-800 mb-2">"PTB mimic"</p>
+                                <p class="text-xs text-slate-700">Low-grade fever, night sweats, weight loss. May involve <span class="reveal-text font-bold">brain, skin, abdomen</span> if ectopic migration.</p>
+                            </div>
+                        </div>
+                        <div class="bg-slate-800 text-white border-l-4 border-amber-500 rounded-r-xl p-5 shadow-md">
+                            <h3 class="text-xl font-black text-amber-400 mb-2"><i class="fa-solid fa-tape mr-2"></i> Diagnostic Pearl: Sputum Microscopy</h3>
+                            <p class="text-sm text-slate-300">Demonstration of <span class="reveal-text font-bold text-white px-1">Paragonimus eggs</span> in sputum, stool, or pleural fluid is confirmatory. Characteristic operculated, yellowish-brown eggs (80–120 µm). Also, chest X-ray shows nodular infiltrates, cavitations, or pleural effusion.</p>
+                        </div>
+                    </div>
+                    <button onclick="openQuiz('clinical')" class="w-full bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 transition-colors flex items-center justify-center text-lg"><i class="fa-solid fa-list-check mr-3 text-2xl text-theme-accent"></i> Take Quiz to Unlock Next Section</button>
+                </div>
+            </section>
+
+            <!-- COMPLICATIONS -->
+            <section id="complications" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 flex items-center border-b-2 border-red-600 pb-3">
+                        <i class="fa-solid fa-triangle-exclamation text-red-600 mr-4"></i> Complications
+                    </h2>
+                    <p class="text-lg text-slate-700 mb-6 font-medium">If untreated, chronic paragonimiasis leads to severe pulmonary and systemic damage. Extrapulmonary migration can be life-threatening.</p>
+                    <div class="grid md:grid-cols-2 gap-6 mb-8">
+                        <div class="bg-red-50 p-5 rounded-xl border border-red-300 shadow-md">
+                            <div class="text-red-600 mb-3"><i class="fa-solid fa-brain text-4xl"></i></div>
+                            <h3 class="font-bold text-red-900 mb-1">Cerebral Paragonimiasis</h3>
+                            <p class="text-sm text-slate-800 mb-3">Flukes migrate to the brain, causing seizures, headaches, visual disturbances, focal neurologic deficits, meningitis, or intracranial hemorrhage. Most serious complication.</p>
+                            <div class="bg-white p-3 rounded-lg border border-red-200 shadow-inner">
+                                <p class="text-xs font-bold text-slate-700">Clinical clues: Eosinophilia + neurological symptoms + history of raw crab ingestion.</p>
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-300 shadow-sm flex items-start">
+                                <i class="fa-solid fa-lungs text-2xl text-blue-500 mr-4 mt-1"></i>
+                                <div><h3 class="font-bold text-slate-800 mb-1">Pleural Effusion & Empyema</h3><p class="text-xs text-slate-700">Chronic lung fluke infection may lead to massive pleural effusion, often eosinophilic, or secondary bacterial empyema.</p></div>
+                            </div>
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-300 shadow-sm flex items-start">
+                                <i class="fa-solid fa-location-dot text-2xl text-slate-500 mr-4 mt-1"></i>
+                                <div><h3 class="font-bold text-slate-800 mb-1">Ectopic Lesions</h3><p class="text-xs text-slate-700">Abdominal pain, subcutaneous nodules, liver/spleen cysts, or cardiac involvement from migrating flukes.</p></div>
+                            </div>
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-300 shadow-sm flex items-start">
+                                <i class="fa-solid fa-chronometer text-2xl text-slate-500 mr-4 mt-1"></i>
+                                <div><h3 class="font-bold text-slate-800 mb-1">Pulmonary Fibrosis & Bronchiectasis</h3><p class="text-xs text-slate-700">Irreversible lung damage, chronic hemoptysis, and respiratory insufficiency after years of infection.</p></div>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="openQuiz('complications')" class="w-full bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 transition-colors flex items-center justify-center text-lg"><i class="fa-solid fa-list-check mr-3 text-2xl text-theme-accent"></i> Take Quiz to Unlock Next Section</button>
+                </div>
+            </section>
+
+            <!-- PREVENTION & NURSING CARE -->
+            <section id="prevention" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 flex items-center border-b-2 border-cyan-600 pb-3">
+                        <i class="fa-solid fa-utensils text-cyan-600 mr-4"></i> Prevention & Nursing Care
+                    </h2>
+                    <div class="bg-cyan-50 rounded-xl p-6 border border-cyan-200 mb-8 shadow-sm">
+                        <h3 class="text-2xl font-black text-cyan-900 mb-4 flex items-center"><i class="fa-solid fa-user-nurse mr-2"></i> Clinical Management & Public Health</h3>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="bg-white border-l-4 border-emerald-500 p-4 rounded-r-lg shadow-sm">
+                                <h4 class="font-bold text-emerald-800 text-lg mb-1">1. Anti-parasitic Treatment</h4>
+                                <p class="text-sm text-slate-700"><span class="reveal-text font-bold text-emerald-700">Praziquantel</span> is drug of choice: 25 mg/kg three times daily for 3 days. Alternative: <span class="reveal-text">Bithionol</span> (30-50 mg/kg on alternate days for 10-15 doses).</p>
+                            </div>
+                            <div class="bg-white border-l-4 border-red-500 p-4 rounded-r-lg shadow-sm">
+                                <h4 class="font-bold text-red-800 text-lg mb-1">2. Case Management</h4>
+                                <p class="text-sm text-slate-700">Symptomatic care for cough/hemoptysis; treat secondary bacterial infections. Monitor for adverse drug reactions. Educate on completing full course.</p>
+                            </div>
+                            <div class="bg-white border-l-4 border-blue-500 p-4 rounded-r-lg shadow-sm">
+                                <h4 class="font-bold text-blue-800 text-lg mb-1">3. Health Education: Break the Cycle</h4>
+                                <p class="text-sm text-slate-700">❌ Avoid eating <span class="reveal-text font-bold">raw, undercooked, or pickled crabs/crayfish</span>. ✅ Cook crabs thoroughly (≥70°C internal temp). Prevent contamination of water with sputum/feces.</p>
+                            </div>
+                            <div class="bg-white border-l-4 border-purple-500 p-4 rounded-r-lg shadow-sm">
+                                <h4 class="font-bold text-purple-800 text-lg mb-1">4. Community Surveillance</h4>
+                                <p class="text-sm text-slate-700">Endemic areas: Case finding via sputum exams, health promotion in high-risk regions (Mindoro, Samar, Leyte, Camarines). Link with TB programs to avoid misdiagnosis.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-black text-slate-800 mb-4 flex items-center"><i class="fa-solid fa-hand-holding-heart text-cyan-600 mr-2"></i> Nursing Role in Endemic Zones</h3>
+                    <ul class="space-y-3 text-sm text-slate-700 bg-slate-50 p-5 rounded-xl border border-slate-200">
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i> <strong>Community education</strong> – Stop cultural practices of eating raw crab dishes (e.g., "kulawo," "ginamos," raw crab salad).</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i> <strong>Sputum collection & referral</strong> – For patients with chronic cough, especially non-responding to anti-TB therapy.</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i> <strong>Treatment supervision</strong> – Ensure compliance with praziquantel, monitor for side effects (nausea, dizziness, headache).</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i> <strong>Inter-sectoral coordination</strong> – Work with agriculture, veterinary sectors to control reservoir hosts and reduce snail/crab habitats.</li>
+                    </ul>
+                    <button onclick="openQuiz('prevention')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 transition-colors flex items-center justify-center text-lg"><i class="fa-solid fa-list-check mr-3 text-2xl text-theme-accent"></i> Take Quiz to Unlock Final Checkpoint</button>
+                </div>
+            </section>
+
+            <!-- FINAL QUIZ SECTION -->
+            <section id="final_quiz_sec" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 md:p-8 text-center min-h-[60vh] flex flex-col justify-center items-center">
+                    <i class="fa-solid fa-graduation-cap text-8xl text-amber-500 mb-6 drop-shadow-md"></i>
+                    <h2 class="text-4xl font-black text-slate-800 mb-4">Module Complete</h2>
+                    <p class="text-lg text-slate-600 mb-8 max-w-2xl">You have mastered Paragonimiasis: the lung fluke, its transmission, clinical mimicry of TB, complications, and nursing interventions. Final comprehensive 50-item exam awaits.</p>
+                    <button onclick="openQuiz('final_quiz')" class="w-full max-w-md bg-theme-dark text-white font-black py-4 rounded-xl shadow-md hover:bg-cyan-800 transition-colors text-xl"><i class="fa-solid fa-flag-checkered mr-2"></i> Start Final Checkpoint</button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Quiz Modal -->
+    <div id="quiz-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-slate-900/80 backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl p-6 md:p-8 relative max-h-[90vh] overflow-y-auto">
+             <button onclick="closeQuiz()" class="absolute top-4 right-4 text-slate-400 hover:text-red-500 transition-colors focus:outline-none"><i class="fa-solid fa-xmark text-2xl"></i></button>
+             <h2 id="quiz-title" class="text-3xl font-black text-slate-800 mb-2"></h2>
+             <p class="text-slate-600 mb-6 font-medium border-b border-slate-200 pb-4">You must score at least <span class="font-bold text-cyan-600">80%</span> to proceed.</p>
+             <div id="quiz-questions-container" class="space-y-6"></div>
+             <button id="quiz-submit-btn" onclick="submitQuiz()" class="mt-8 w-full bg-cyan-600 text-white font-bold py-4 rounded-xl hover:bg-cyan-700 transition-colors shadow-lg text-lg">Submit Answers</button>
+             <div id="quiz-result-container" class="hidden mt-6 text-center"></div>
+        </div>
+    </div>
+
+    <script>
+        let unlockedSections = ['home'];
+
+        // ======================= QUIZ DATA FOR PARAGONIMIASIS =======================
+        const quizzes = {
+            'intro': {
+                title: 'Agent & Transmission Check (Paragonimiasis)',
+                next: 'clinical',
+                questions: [
+                    { q: "What is the causative agent of Paragonimiasis?", options: ["Clonorchis sinensis", "Paragonimus westermani", "Fasciola hepatica", "Schistosoma japonicum"], ans: 1 },
+                    { q: "Which of the following is the second intermediate host of Paragonimus?", options: ["Freshwater snail", "Fish", "Crab / Crayfish", "Water plant"], ans: 2 },
+                    { q: "How do humans acquire Paragonimiasis?", options: ["Drinking contaminated water", "Eating raw or undercooked freshwater crabs", "Swimming in infected rivers", "Inhalation of eggs"], ans: 1 },
+                    { q: "What are the reservoir hosts for Paragonimus westermani?", options: ["Dogs, cats, rats", "Cows and carabaos", "Birds", "Mosquitoes"], ans: 0 },
+                    { q: "The first intermediate host in the life cycle is:", options: ["Crab", "Snail (Antemelania asperata)", "Fish", "Copepod"], ans: 1 },
+                    { q: "What is the infective stage for humans?", options: ["Cercariae", "Miracidium", "Metacercariae", "Rediae"], ans: 2 },
+                    { q: "Where do adult flukes primarily reside in the human body?", options: ["Liver", "Intestine", "Lungs", "Brain"], ans: 2 },
+                    { q: "Typical incubation period of Paragonimiasis is:", options: ["1–2 days", "2–3 months", "1 year", "48 hours"], ans: 1 },
+                    { q: "Which of the following is NOT a mode of transmission?", options: ["Ingesting raw crab", "Ingesting undercooked crayfish", "Person-to-person contact", "Juice of raw crab contamination"], ans: 2 },
+                    { q: "In the Philippines, which species of Paragonimus is most common?", options: ["P. westermani", "P. kellicotti", "P. mexicanus", "P. africanus"], ans: 0 }
+                ]
+            },
+            'clinical': {
+                title: 'Clinical Manifestations Check',
+                next: 'complications',
+                questions: [
+                    { q: "The most common clinical presentation of paragonimiasis is:", options: ["Watery diarrhea", "Chronic cough with hemoptysis", "Jaundice", "Skin rash"], ans: 1 },
+                    { q: "Sputum appearance in paragonimiasis is often described as:", options: ["Rusty or blood-streaked with iron-filing appearance", "Purulent green", "Frothy white", "Clear mucoid"], ans: 0 },
+                    { q: "Paragonimiasis is frequently misdiagnosed as:", options: ["Asthma", "Pulmonary tuberculosis (PTB)", "Pneumonia", "Lung cancer"], ans: 1 },
+                    { q: "Which diagnostic test confirms Paragonimiasis?", options: ["Chest X-ray", "Sputum microscopy for characteristic eggs", "Complete blood count", "LFT"], ans: 1 },
+                    { q: "Eggs of Paragonimus are characteristically:", options: ["Operculated, yellowish-brown", "Non-operculated, colorless", "Spiny, round", "Hexacanth"], ans: 0 },
+                    { q: "Besides lungs, which organ can be involved in extrapulmonary paragonimiasis?", options: ["Heart", "Brain", "Kidney", "Spleen"], ans: 1 },
+                    { q: "Which of the following is an early pulmonary symptom?", options: ["Hemoptysis", "Pleuritic chest pain", "Cough with sputum", "All of the above"], ans: 3 },
+                    { q: "Systemic symptoms may include:", options: ["Fever, night sweats, weight loss", "Polyuria", "Bradycardia", "Hypertension"], ans: 0 },
+                    { q: "Peripheral eosinophilia is commonly seen in:", options: ["Acute bacterial pneumonia", "Chronic paragonimiasis", "Viral bronchitis", "Tuberculosis"], ans: 1 },
+                    { q: "A patient with chronic cough and hemoptysis failing anti-TB drugs should be evaluated for:", options: ["Lung fluke infection", "Lung abscess", "COVID-19", "Histoplasmosis"], ans: 0 }
+                ]
+            },
+            'complications': {
+                title: 'Complications Check',
+                next: 'prevention',
+                questions: [
+                    { q: "The most serious complication of Paragonimiasis is:", options: ["Pleural effusion", "Cerebral paragonimiasis", "Bronchiectasis", "Pneumothorax"], ans: 1 },
+                    { q: "Neurological manifestations of cerebral paragonimiasis include:", options: ["Seizures", "Headaches", "Focal deficits", "All of the above"], ans: 3 },
+                    { q: "Chronic pulmonary paragonimiasis can lead to:", options: ["Pulmonary fibrosis", "Cor pulmonale", "Bronchiectasis", "All of the above"], ans: 3 },
+                    { q: "Ectopic fluke migration may cause subcutaneous:", options: ["Nodules", "Ulcers", "Petechiae", "Edema"], ans: 0 },
+                    { q: "What type of pleural effusion is characteristic?", options: ["Eosinophilic exudate", "Transudate", "Purulent", "Chylous"], ans: 0 },
+                    { q: "Cerebral paragonimiasis may be misdiagnosed as:", options: ["Migraine", "Tuberculous meningitis", "Brain tumor or cysticercosis", "Stroke alone"], ans: 2 },
+                    { q: "Which complication carries high mortality if untreated?", options: ["Chronic cough", "Hemoptysis", "Cerebral involvement", "Subcutaneous nodules"], ans: 2 },
+                    { q: "Massive pleural effusion can cause:", options: ["Respiratory distress", "Asymptomatic", "Liver failure", "Anuria"], ans: 0 },
+                    { q: "Secondary bacterial infection of cysts may lead to:", options: ["Lung abscess", "Empyema", "Sepsis", "All of the above"], ans: 3 },
+                    { q: "Intracranial calcifications on CT scan in endemic zones suggest:", options: ["Old tuberculosis", "Neurocysticercosis", "Old Paragonimus infection", "Vascular malformation"], ans: 2 }
+                ]
+            },
+            'prevention': {
+                title: 'Prevention & Nursing Care Check',
+                next: 'final_quiz_sec',
+                questions: [
+                    { q: "Drug of choice for Paragonimiasis is:", options: ["Albendazole", "Praziquantel", "Metronidazole", "Ivermectin"], ans: 1 },
+                    { q: "Standard praziquantel regimen for paragonimiasis:", options: ["40 mg/kg single dose", "25 mg/kg three times daily for 3 days", "10 mg/kg for 7 days", "400 mg once"], ans: 1 },
+                    { q: "Most effective preventive measure:", options: ["Mass drug administration", "Avoid eating raw/undercooked crabs", "Vaccination", "Mosquito control"], ans: 1 },
+                    { q: "What is a key nursing intervention in endemic areas?", options: ["Teach proper cooking of crabs", "Isolate all patients", "Give prophylactic antibiotics", "Spray insecticides"], ans: 0 },
+                    { q: "Patients with paragonimiasis should be monitored for:", options: ["Drug side effects (nausea, dizziness)", "Bleeding", "Hyperglycemia", "Renal failure"], ans: 0 },
+                    { q: "Why is paragonimiasis often missed in TB programs?", options: ["Symptoms are identical to TB", "Health workers not aware", "Both A and B", "No diagnostic test"], ans: 2 },
+                    { q: "To break transmission cycle, what should communities be advised?", options: ["Boil water before drinking", "Proper disposal of sputum/feces", "Wear masks", "Avoid bathing in rivers"], ans: 1 },
+                    { q: "Which government agency collaboration helps control reservoirs?", options: ["DepEd", "Department of Agriculture (veterinary)", "DPWH", "DILG only"], ans: 1 },
+                    { q: "Alternative drug for praziquantel failure:", options: ["Bithionol", "Chloroquine", "Quinine", "Doxycycline"], ans: 0 },
+                    { q: "Public health nurse's role in case finding includes:", options: ["Collect sputum from chronic coughers", "Organize mass deworming", "Treat without diagnosis", "Ignore symptoms"], ans: 0 }
+                ]
+            }
+        };
+
+        // Extra final 10 questions (total 50 combines all previous + these)
+        const extraFinal = [
+            { q: "Which Philippine region is highly endemic for paragonimiasis?", options: ["Metro Manila", "Cebu", "Samar & Leyte", "Palawan"], ans: 2 },
+            { q: "What is the lifespan of adult Paragonimus fluke in humans?", options: ["Days", "Months", "5–10 years", "Lifelong"], ans: 2 },
+            { q: "Cerebral paragonimiasis diagnosis is best confirmed by:", options: ["CSF eosinophilia + serology/imaging", "Sputum microscopy", "Blood culture", "Urinalysis"], ans: 0 },
+            { q: "Which of the following is NOT a typical clinical feature?", options: ["Rusty sputum", "Eosinophilia", "Hepatomegaly with ascites (common)", "Pleural effusion"], ans: 2 },
+            { q: "Cooking crabs at what temperature kills metacercariae?", options: ["40°C", "50°C", "≥70°C", "Any temperature"], ans: 2 },
+            { q: "Which lab finding is supportive but not diagnostic?", options: ["Peripheral eosinophilia", "Anemia", "Leukopenia", "Thrombocytosis"], ans: 0 },
+            { q: "What condition is known as 'endemic hemoptysis' in some areas?", options: ["TB", "Paragonimiasis", "Lung cancer", "Bronchiectasis"], ans: 1 },
+            { q: "In the Philippines, which crab species is a common vector?", options: ["Scylla serrata", "Sundathelpusa philippina", "Portunus pelagicus", "Varuna litterata"], ans: 1 },
+            { q: "First-line treatment failure may be due to:", options: ["Drug resistance rare; non-compliance", "Wrong diagnosis", "All of the above", "None"], ans: 2 },
+            { q: "Best way to prevent cerebral paragonimiasis is:", options: ["Early anti-helminthic treatment", "Surgery", "Anticonvulsants", "Corticosteroids"], ans: 0 }
+        ];
+        
+        quizzes['final_quiz'] = {
+            title: 'Final Comprehensive 50-Item Exam: Paragonimiasis',
+            next: null,
+            questions: [...quizzes['intro'].questions, ...quizzes['clinical'].questions, ...quizzes['complications'].questions, ...quizzes['prevention'].questions, ...extraFinal]
+        };
+
+        function unlockFirstSection() { if(!unlockedSections.includes('intro')) { unlockedSections.push('intro'); updateSidebarUI(); } showSection('intro'); }
+        function showSection(sectionId) {
+            if (!unlockedSections.includes(sectionId) && sectionId !== 'home') { alert("Please pass the quiz at the end of the previous section."); return; }
+            document.querySelectorAll('.content-section').forEach(el => { el.classList.add('hidden'); el.classList.remove('block'); });
+            document.getElementById(sectionId).classList.remove('hidden'); document.getElementById(sectionId).classList.add('block');
+            document.querySelectorAll('.nav-btn').forEach(btn => { btn.classList.remove('bg-theme-light', 'text-theme-dark', 'border-r-4', 'border-theme-dark'); btn.classList.add('text-slate-600'); });
+            const activeBtn = document.getElementById('btn-' + sectionId); if(activeBtn) { activeBtn.classList.remove('text-slate-600'); activeBtn.classList.add('bg-theme-light', 'text-theme-dark', 'border-r-4', 'border-theme-dark'); }
+            if(window.innerWidth < 768) { document.getElementById('sidebar').classList.add('hidden'); }
+            document.querySelector('main').scrollTop = 0;
+        }
+        function updateSidebarUI() {
+            ['home','intro','clinical','complications','prevention','final_quiz_sec'].forEach(sec => {
+                const btn = document.getElementById('btn-'+sec); if(!btn) return;
+                const lockIcon = btn.querySelector('.fa-lock'); const mainIcon = btn.querySelector('.nav-icon');
+                if(unlockedSections.includes(sec) || sec === 'home') { btn.classList.remove('locked-section'); if(lockIcon) lockIcon.classList.add('hidden'); if(mainIcon) mainIcon.classList.remove('hidden'); }
+                else { btn.classList.add('locked-section'); if(lockIcon) lockIcon.classList.remove('hidden'); if(mainIcon) mainIcon.classList.add('hidden'); }
+            });
+        }
+
+        let currentQuizSection = null;
+        function openQuiz(sectionId) {
+            currentQuizSection = sectionId; const qData = quizzes[sectionId]; if(!qData) return;
+            document.getElementById('quiz-title').innerText = qData.title; const container = document.getElementById('quiz-questions-container'); container.innerHTML = '';
+            qData.questions.forEach((q,idx) => { let html = `<div class="bg-slate-50 p-4 rounded-xl border border-slate-200"><p class="font-bold text-slate-800 mb-3">${idx+1}. ${q.q}</p><div class="space-y-2">`;
+                q.options.forEach((opt,oIdx) => { html += `<label class="flex items-start space-x-3 p-3 rounded-lg border hover:border-cyan-600 cursor-pointer"><input type="radio" name="q${idx}" value="${oIdx}" class="form-radio text-cyan-600 h-5 w-5 mt-0.5"><span class="text-slate-700">${opt}</span></label>`; });
+                html += `</div></div>`; container.innerHTML += html; });
+            document.getElementById('quiz-submit-btn').classList.remove('hidden'); document.getElementById('quiz-result-container').classList.add('hidden'); document.getElementById('quiz-modal').classList.remove('hidden');
+        }
+        function closeQuiz() { document.getElementById('quiz-modal').classList.add('hidden'); }
+        function submitQuiz() {
+            const qData = quizzes[currentQuizSection]; let score = 0;
+            for(let i=0; i<qData.questions.length; i++) { const sel = document.querySelector(`input[name="q${i}"]:checked`); if(sel && parseInt(sel.value) === qData.questions[i].ans) score++; }
+            const percent = (score / qData.questions.length) * 100; const resultDiv = document.getElementById('quiz-result-container'); const submitBtn = document.getElementById('quiz-submit-btn'); submitBtn.classList.add('hidden'); resultDiv.classList.remove('hidden');
+            if(percent >= 80) {
+                if(currentQuizSection === 'final_quiz') { resultDiv.innerHTML = `<div class="text-amber-500 mb-4"><i class="fa-solid fa-trophy text-6xl"></i></div><h3 class="text-3xl font-black text-slate-800">Mastered!</h3><p class="text-xl font-bold">Score ${score}/${qData.questions.length} (${percent}%)</p><button onclick="closeQuiz()" class="mt-6 w-full bg-slate-800 text-white font-black py-4 rounded-xl">Close Exam</button>`; return; }
+                if(qData.next && !unlockedSections.includes(qData.next)) { unlockedSections.push(qData.next); updateSidebarUI(); }
+                resultDiv.innerHTML = `<div class="text-emerald-500 mb-4"><i class="fa-solid fa-circle-check text-6xl"></i></div><h3 class="text-3xl font-black">Passed!</h3><p>${score}/${qData.questions.length} (${percent}%)</p><button onclick="closeQuiz(); showSection('${qData.next}')" class="mt-6 w-full bg-cyan-600 text-white font-black py-4 rounded-xl">Unlock Next Section</button>`;
+            } else { resultDiv.innerHTML = `<div class="text-red-500 mb-4"><i class="fa-solid fa-circle-xmark text-6xl"></i></div><h3 class="text-3xl font-black">Try Again</h3><p>${score}/${qData.questions.length} (${percent}%) - 80% needed</p><button onclick="openQuiz('${currentQuizSection}')" class="mt-6 w-full bg-slate-200 text-slate-800 py-4 rounded-xl">Retake Quiz</button>`; }
+        }
+        function toggleMobileMenu() { const side = document.getElementById('sidebar'); side.classList.toggle('hidden'); if(!side.classList.contains('hidden')) side.classList.add('flex','absolute','h-full','z-50'); else side.classList.remove('flex','absolute','h-full','z-50'); }
+        let recallModeActive = false;
+        function toggleRecallMode() { recallModeActive = !recallModeActive; const toggle = document.getElementById('recall-toggle'); const knob = document.getElementById('recall-knob'); const texts = document.querySelectorAll('.reveal-text'); if(recallModeActive) { toggle.classList.remove('bg-slate-300'); toggle.classList.add('bg-theme-dark'); knob.classList.add('translate-x-6'); document.body.classList.add('recall-mode'); texts.forEach(el=>el.classList.remove('revealed')); } else { toggle.classList.add('bg-slate-300'); toggle.classList.remove('bg-theme-dark'); knob.classList.remove('translate-x-6'); document.body.classList.remove('recall-mode'); } }
+        document.addEventListener('DOMContentLoaded', () => { document.querySelectorAll('.reveal-text').forEach(item => { item.addEventListener('click', function() { if(recallModeActive) this.classList.toggle('revealed'); }); }); updateSidebarUI(); });
+    </script>
+</body>
+</html>
