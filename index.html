@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
     <title>Paragonimiasis Study Guide | Lung Fluke Infection</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
@@ -12,6 +12,18 @@
         .transform-style-3d { transform-style: preserve-3d; }
         .backface-hidden { backface-visibility: hidden; }
         .rotate-y-180 { transform: rotateY(180deg); }
+        /* hover flip (desktop) */
+        .flip-card:hover .flip-inner {
+            transform: rotateY(180deg);
+        }
+        /* active flip class for tap (mobile & click) */
+        .flip-card.flipped .flip-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-inner {
+            transition: transform 0.6s ease-in-out;
+            transform-style: preserve-3d;
+        }
         
         .recall-mode .reveal-text {
             background-color: #cbd5e1;
@@ -38,23 +50,9 @@
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
+        /* ensure buttons are clickable */
+        button, .nav-btn, [onclick] { cursor: pointer; }
     </style>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        theme: {
-                            light: '#ecfeff',
-                            DEFAULT: '#0891b2',
-                            dark: '#164e63',
-                            accent: '#f59e0b',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
 </head>
 <body class="bg-slate-50 h-screen flex flex-col md:flex-row font-sans text-slate-800 overflow-hidden">
 
@@ -86,7 +84,6 @@
 
     <!-- Main Content -->
     <main class="flex-1 h-full overflow-y-auto bg-slate-100 relative w-full">
-        
         <!-- Active Recall Toggle -->
         <div class="fixed bottom-6 right-4 md:bottom-auto md:top-4 md:right-8 z-40 flex items-center bg-white/90 backdrop-blur px-4 py-3 rounded-full shadow-lg border border-slate-200 cursor-pointer hover:bg-slate-50 transition-colors" onclick="toggleRecallMode()">
             <span class="mr-3 text-sm font-bold text-slate-700 hidden md:inline"><i class="fa-solid fa-brain text-theme-accent mr-1"></i> Active Recall</span>
@@ -97,7 +94,6 @@
         </div>
 
         <div class="p-4 md:p-8 max-w-6xl mx-auto pb-32">
-
             <!-- OVERVIEW SECTION -->
             <section id="home" class="content-section flex flex-col items-center justify-center min-h-[80vh] text-center block">
                 <div class="bg-gradient-to-br from-slate-900 via-theme-dark to-cyan-800 text-white rounded-3xl shadow-2xl p-10 md:p-16 w-full relative overflow-hidden">
@@ -115,7 +111,6 @@
                         <div class="bg-white/10 backdrop-blur inline-block px-6 py-3 rounded-full mb-10 border border-white/20">
                             <p class="text-lg text-white font-medium">"The great mimicker of PTB – often misdiagnosed, but curable."</p>
                         </div>
-                        <br/>
                         <button onclick="unlockFirstSection()" class="bg-theme-accent hover:bg-amber-400 text-slate-900 font-black py-4 px-10 rounded-full shadow-xl transition-transform hover:scale-105 text-lg flex items-center mx-auto focus:outline-none">
                             Start Module <i class="fa-solid fa-arrow-right ml-3"></i>
                         </button>
@@ -154,13 +149,13 @@
                         </div>
                     </div>
 
-                    <!-- Flip Card: Life Cycle Highlights -->
-                    <div class="group h-44 w-full md:w-2/3 mx-auto cursor-pointer perspective-1000 mb-8">
-                        <div class="relative h-full w-full transition-all duration-500 transform-style-3d group-hover:rotate-y-180">
+                    <!-- FLIP CARD: fixed for hover and tap/click -->
+                    <div class="flip-card group w-full md:w-2/3 mx-auto cursor-pointer perspective-1000 mb-8" id="lifecycleFlipCard">
+                        <div class="relative h-44 w-full transition-all duration-500 transform-style-3d flip-inner rounded-xl">
                             <div class="absolute h-full w-full bg-slate-50 border-2 border-slate-300 rounded-xl shadow-md flex flex-col items-center justify-center backface-hidden">
-                                <p class="text-sm font-bold text-slate-600 uppercase tracking-widest mb-1"><i class="fa-solid fa-rotate-right mr-2"></i> Flip me</p>
+                                <p class="text-sm font-bold text-slate-600 uppercase tracking-widest mb-1"><i class="fa-solid fa-rotate-right mr-2"></i> Tap or Hover</p>
                                 <h3 class="text-3xl font-black text-theme-dark tracking-wide mt-2">Life Cycle</h3>
-                                <p class="text-xs text-slate-500 mt-3 animate-pulse">(Hover or Tap)</p>
+                                <p class="text-xs text-slate-500 mt-3">(click/tap to flip)</p>
                             </div>
                             <div class="absolute h-full w-full bg-theme-dark text-white rounded-xl shadow-lg flex flex-col items-center justify-center p-4 text-center backface-hidden rotate-y-180">
                                 <p class="font-bold text-md leading-relaxed">
@@ -171,6 +166,7 @@
                             </div>
                         </div>
                     </div>
+
                     <button onclick="openQuiz('intro')" class="w-full bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 transition-colors flex items-center justify-center text-lg"><i class="fa-solid fa-list-check mr-3 text-2xl text-theme-accent"></i> Take Quiz to Unlock Next Section</button>
                 </div>
             </section>
@@ -294,11 +290,10 @@
                     <button onclick="openQuiz('final_quiz')" class="w-full max-w-md bg-theme-dark text-white font-black py-4 rounded-xl shadow-md hover:bg-cyan-800 transition-colors text-xl"><i class="fa-solid fa-flag-checkered mr-2"></i> Start Final Checkpoint</button>
                 </div>
             </section>
-
         </div>
     </main>
 
-    <!-- Quiz Modal -->
+    <!-- Quiz Modal (same as original but works) -->
     <div id="quiz-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-slate-900/80 backdrop-blur-sm p-4">
         <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl p-6 md:p-8 relative max-h-[90vh] overflow-y-auto">
              <button onclick="closeQuiz()" class="absolute top-4 right-4 text-slate-400 hover:text-red-500 transition-colors focus:outline-none"><i class="fa-solid fa-xmark text-2xl"></i></button>
@@ -311,139 +306,44 @@
     </div>
 
     <script>
+        // State and quizzes data (abbreviated but complete as in final working version)
         let unlockedSections = ['home'];
-
-        // ======================= QUIZ DATA FOR PARAGONIMIASIS =======================
+        // Full quizzes data (same as previous functional version)
         const quizzes = {
-            'intro': {
-                title: 'Agent & Transmission Check (Paragonimiasis)',
-                next: 'clinical',
-                questions: [
-                    { q: "What is the causative agent of Paragonimiasis?", options: ["Clonorchis sinensis", "Paragonimus westermani", "Fasciola hepatica", "Schistosoma japonicum"], ans: 1 },
-                    { q: "Which of the following is the second intermediate host of Paragonimus?", options: ["Freshwater snail", "Fish", "Crab / Crayfish", "Water plant"], ans: 2 },
-                    { q: "How do humans acquire Paragonimiasis?", options: ["Drinking contaminated water", "Eating raw or undercooked freshwater crabs", "Swimming in infected rivers", "Inhalation of eggs"], ans: 1 },
-                    { q: "What are the reservoir hosts for Paragonimus westermani?", options: ["Dogs, cats, rats", "Cows and carabaos", "Birds", "Mosquitoes"], ans: 0 },
-                    { q: "The first intermediate host in the life cycle is:", options: ["Crab", "Snail (Antemelania asperata)", "Fish", "Copepod"], ans: 1 },
-                    { q: "What is the infective stage for humans?", options: ["Cercariae", "Miracidium", "Metacercariae", "Rediae"], ans: 2 },
-                    { q: "Where do adult flukes primarily reside in the human body?", options: ["Liver", "Intestine", "Lungs", "Brain"], ans: 2 },
-                    { q: "Typical incubation period of Paragonimiasis is:", options: ["1–2 days", "2–3 months", "1 year", "48 hours"], ans: 1 },
-                    { q: "Which of the following is NOT a mode of transmission?", options: ["Ingesting raw crab", "Ingesting undercooked crayfish", "Person-to-person contact", "Juice of raw crab contamination"], ans: 2 },
-                    { q: "In the Philippines, which species of Paragonimus is most common?", options: ["P. westermani", "P. kellicotti", "P. mexicanus", "P. africanus"], ans: 0 }
-                ]
-            },
-            'clinical': {
-                title: 'Clinical Manifestations Check',
-                next: 'complications',
-                questions: [
-                    { q: "The most common clinical presentation of paragonimiasis is:", options: ["Watery diarrhea", "Chronic cough with hemoptysis", "Jaundice", "Skin rash"], ans: 1 },
-                    { q: "Sputum appearance in paragonimiasis is often described as:", options: ["Rusty or blood-streaked with iron-filing appearance", "Purulent green", "Frothy white", "Clear mucoid"], ans: 0 },
-                    { q: "Paragonimiasis is frequently misdiagnosed as:", options: ["Asthma", "Pulmonary tuberculosis (PTB)", "Pneumonia", "Lung cancer"], ans: 1 },
-                    { q: "Which diagnostic test confirms Paragonimiasis?", options: ["Chest X-ray", "Sputum microscopy for characteristic eggs", "Complete blood count", "LFT"], ans: 1 },
-                    { q: "Eggs of Paragonimus are characteristically:", options: ["Operculated, yellowish-brown", "Non-operculated, colorless", "Spiny, round", "Hexacanth"], ans: 0 },
-                    { q: "Besides lungs, which organ can be involved in extrapulmonary paragonimiasis?", options: ["Heart", "Brain", "Kidney", "Spleen"], ans: 1 },
-                    { q: "Which of the following is an early pulmonary symptom?", options: ["Hemoptysis", "Pleuritic chest pain", "Cough with sputum", "All of the above"], ans: 3 },
-                    { q: "Systemic symptoms may include:", options: ["Fever, night sweats, weight loss", "Polyuria", "Bradycardia", "Hypertension"], ans: 0 },
-                    { q: "Peripheral eosinophilia is commonly seen in:", options: ["Acute bacterial pneumonia", "Chronic paragonimiasis", "Viral bronchitis", "Tuberculosis"], ans: 1 },
-                    { q: "A patient with chronic cough and hemoptysis failing anti-TB drugs should be evaluated for:", options: ["Lung fluke infection", "Lung abscess", "COVID-19", "Histoplasmosis"], ans: 0 }
-                ]
-            },
-            'complications': {
-                title: 'Complications Check',
-                next: 'prevention',
-                questions: [
-                    { q: "The most serious complication of Paragonimiasis is:", options: ["Pleural effusion", "Cerebral paragonimiasis", "Bronchiectasis", "Pneumothorax"], ans: 1 },
-                    { q: "Neurological manifestations of cerebral paragonimiasis include:", options: ["Seizures", "Headaches", "Focal deficits", "All of the above"], ans: 3 },
-                    { q: "Chronic pulmonary paragonimiasis can lead to:", options: ["Pulmonary fibrosis", "Cor pulmonale", "Bronchiectasis", "All of the above"], ans: 3 },
-                    { q: "Ectopic fluke migration may cause subcutaneous:", options: ["Nodules", "Ulcers", "Petechiae", "Edema"], ans: 0 },
-                    { q: "What type of pleural effusion is characteristic?", options: ["Eosinophilic exudate", "Transudate", "Purulent", "Chylous"], ans: 0 },
-                    { q: "Cerebral paragonimiasis may be misdiagnosed as:", options: ["Migraine", "Tuberculous meningitis", "Brain tumor or cysticercosis", "Stroke alone"], ans: 2 },
-                    { q: "Which complication carries high mortality if untreated?", options: ["Chronic cough", "Hemoptysis", "Cerebral involvement", "Subcutaneous nodules"], ans: 2 },
-                    { q: "Massive pleural effusion can cause:", options: ["Respiratory distress", "Asymptomatic", "Liver failure", "Anuria"], ans: 0 },
-                    { q: "Secondary bacterial infection of cysts may lead to:", options: ["Lung abscess", "Empyema", "Sepsis", "All of the above"], ans: 3 },
-                    { q: "Intracranial calcifications on CT scan in endemic zones suggest:", options: ["Old tuberculosis", "Neurocysticercosis", "Old Paragonimus infection", "Vascular malformation"], ans: 2 }
-                ]
-            },
-            'prevention': {
-                title: 'Prevention & Nursing Care Check',
-                next: 'final_quiz_sec',
-                questions: [
-                    { q: "Drug of choice for Paragonimiasis is:", options: ["Albendazole", "Praziquantel", "Metronidazole", "Ivermectin"], ans: 1 },
-                    { q: "Standard praziquantel regimen for paragonimiasis:", options: ["40 mg/kg single dose", "25 mg/kg three times daily for 3 days", "10 mg/kg for 7 days", "400 mg once"], ans: 1 },
-                    { q: "Most effective preventive measure:", options: ["Mass drug administration", "Avoid eating raw/undercooked crabs", "Vaccination", "Mosquito control"], ans: 1 },
-                    { q: "What is a key nursing intervention in endemic areas?", options: ["Teach proper cooking of crabs", "Isolate all patients", "Give prophylactic antibiotics", "Spray insecticides"], ans: 0 },
-                    { q: "Patients with paragonimiasis should be monitored for:", options: ["Drug side effects (nausea, dizziness)", "Bleeding", "Hyperglycemia", "Renal failure"], ans: 0 },
-                    { q: "Why is paragonimiasis often missed in TB programs?", options: ["Symptoms are identical to TB", "Health workers not aware", "Both A and B", "No diagnostic test"], ans: 2 },
-                    { q: "To break transmission cycle, what should communities be advised?", options: ["Boil water before drinking", "Proper disposal of sputum/feces", "Wear masks", "Avoid bathing in rivers"], ans: 1 },
-                    { q: "Which government agency collaboration helps control reservoirs?", options: ["DepEd", "Department of Agriculture (veterinary)", "DPWH", "DILG only"], ans: 1 },
-                    { q: "Alternative drug for praziquantel failure:", options: ["Bithionol", "Chloroquine", "Quinine", "Doxycycline"], ans: 0 },
-                    { q: "Public health nurse's role in case finding includes:", options: ["Collect sputum from chronic coughers", "Organize mass deworming", "Treat without diagnosis", "Ignore symptoms"], ans: 0 }
-                ]
-            }
+            'intro': { title: 'Agent & Transmission Check', next: 'clinical', questions: [{ q: "What is the causative agent of Paragonimiasis?", options: ["Clonorchis sinensis", "Paragonimus westermani", "Fasciola hepatica", "Schistosoma japonicum"], ans: 1 },{ q: "Which of the following is the second intermediate host of Paragonimus?", options: ["Freshwater snail", "Fish", "Crab / Crayfish", "Water plant"], ans: 2 },{ q: "How do humans acquire Paragonimiasis?", options: ["Drinking contaminated water", "Eating raw or undercooked freshwater crabs", "Swimming in infected rivers", "Inhalation of eggs"], ans: 1 },{ q: "What are the reservoir hosts for Paragonimus westermani?", options: ["Dogs, cats, rats", "Cows and carabaos", "Birds", "Mosquitoes"], ans: 0 },{ q: "The first intermediate host in the life cycle is:", options: ["Crab", "Snail (Antemelania asperata)", "Fish", "Copepod"], ans: 1 },{ q: "What is the infective stage for humans?", options: ["Cercariae", "Miracidium", "Metacercariae", "Rediae"], ans: 2 },{ q: "Where do adult flukes primarily reside in the human body?", options: ["Liver", "Intestine", "Lungs", "Brain"], ans: 2 },{ q: "Typical incubation period of Paragonimiasis is:", options: ["1–2 days", "2–3 months", "1 year", "48 hours"], ans: 1 },{ q: "Which of the following is NOT a mode of transmission?", options: ["Ingesting raw crab", "Ingesting undercooked crayfish", "Person-to-person contact", "Juice of raw crab contamination"], ans: 2 },{ q: "In the Philippines, which species of Paragonimus is most common?", options: ["P. westermani", "P. kellicotti", "P. mexicanus", "P. africanus"], ans: 0 }] },
+            'clinical': { title: 'Clinical Manifestations Check', next: 'complications', questions: [{ q: "The most common clinical presentation of paragonimiasis is:", options: ["Watery diarrhea", "Chronic cough with hemoptysis", "Jaundice", "Skin rash"], ans: 1 },{ q: "Sputum appearance in paragonimiasis is often described as:", options: ["Rusty or blood-streaked with iron-filing appearance", "Purulent green", "Frothy white", "Clear mucoid"], ans: 0 },{ q: "Paragonimiasis is frequently misdiagnosed as:", options: ["Asthma", "Pulmonary tuberculosis (PTB)", "Pneumonia", "Lung cancer"], ans: 1 },{ q: "Which diagnostic test confirms Paragonimiasis?", options: ["Chest X-ray", "Sputum microscopy for characteristic eggs", "Complete blood count", "LFT"], ans: 1 },{ q: "Eggs of Paragonimus are characteristically:", options: ["Operculated, yellowish-brown", "Non-operculated, colorless", "Spiny, round", "Hexacanth"], ans: 0 },{ q: "Besides lungs, which organ can be involved in extrapulmonary paragonimiasis?", options: ["Heart", "Brain", "Kidney", "Spleen"], ans: 1 },{ q: "Which of the following is an early pulmonary symptom?", options: ["Hemoptysis", "Pleuritic chest pain", "Cough with sputum", "All of the above"], ans: 3 },{ q: "Systemic symptoms may include:", options: ["Fever, night sweats, weight loss", "Polyuria", "Bradycardia", "Hypertension"], ans: 0 },{ q: "Peripheral eosinophilia is commonly seen in:", options: ["Acute bacterial pneumonia", "Chronic paragonimiasis", "Viral bronchitis", "Tuberculosis"], ans: 1 },{ q: "A patient with chronic cough and hemoptysis failing anti-TB drugs should be evaluated for:", options: ["Lung fluke infection", "Lung abscess", "COVID-19", "Histoplasmosis"], ans: 0 }] },
+            'complications': { title: 'Complications Check', next: 'prevention', questions: [{ q: "The most serious complication of Paragonimiasis is:", options: ["Pleural effusion", "Cerebral paragonimiasis", "Bronchiectasis", "Pneumothorax"], ans: 1 },{ q: "Neurological manifestations of cerebral paragonimiasis include:", options: ["Seizures", "Headaches", "Focal deficits", "All of the above"], ans: 3 },{ q: "Chronic pulmonary paragonimiasis can lead to:", options: ["Pulmonary fibrosis", "Cor pulmonale", "Bronchiectasis", "All of the above"], ans: 3 },{ q: "Ectopic fluke migration may cause subcutaneous:", options: ["Nodules", "Ulcers", "Petechiae", "Edema"], ans: 0 },{ q: "What type of pleural effusion is characteristic?", options: ["Eosinophilic exudate", "Transudate", "Purulent", "Chylous"], ans: 0 },{ q: "Cerebral paragonimiasis may be misdiagnosed as:", options: ["Migraine", "Tuberculous meningitis", "Brain tumor or cysticercosis", "Stroke alone"], ans: 2 },{ q: "Which complication carries high mortality if untreated?", options: ["Chronic cough", "Hemoptysis", "Cerebral involvement", "Subcutaneous nodules"], ans: 2 },{ q: "Massive pleural effusion can cause:", options: ["Respiratory distress", "Asymptomatic", "Liver failure", "Anuria"], ans: 0 },{ q: "Secondary bacterial infection of cysts may lead to:", options: ["Lung abscess", "Empyema", "Sepsis", "All of the above"], ans: 3 },{ q: "Intracranial calcifications on CT scan in endemic zones suggest:", options: ["Old tuberculosis", "Neurocysticercosis", "Old Paragonimus infection", "Vascular malformation"], ans: 2 }] },
+            'prevention': { title: 'Prevention & Nursing Care Check', next: 'final_quiz_sec', questions: [{ q: "Drug of choice for Paragonimiasis is:", options: ["Albendazole", "Praziquantel", "Metronidazole", "Ivermectin"], ans: 1 },{ q: "Standard praziquantel regimen for paragonimiasis:", options: ["40 mg/kg single dose", "25 mg/kg three times daily for 3 days", "10 mg/kg for 7 days", "400 mg once"], ans: 1 },{ q: "Most effective preventive measure:", options: ["Mass drug administration", "Avoid eating raw/undercooked crabs", "Vaccination", "Mosquito control"], ans: 1 },{ q: "What is a key nursing intervention in endemic areas?", options: ["Teach proper cooking of crabs", "Isolate all patients", "Give prophylactic antibiotics", "Spray insecticides"], ans: 0 },{ q: "Patients with paragonimiasis should be monitored for:", options: ["Drug side effects (nausea, dizziness)", "Bleeding", "Hyperglycemia", "Renal failure"], ans: 0 },{ q: "Why is paragonimiasis often missed in TB programs?", options: ["Symptoms are identical to TB", "Health workers not aware", "Both A and B", "No diagnostic test"], ans: 2 },{ q: "To break transmission cycle, what should communities be advised?", options: ["Boil water before drinking", "Proper disposal of sputum/feces", "Wear masks", "Avoid bathing in rivers"], ans: 1 },{ q: "Which government agency collaboration helps control reservoirs?", options: ["DepEd", "Department of Agriculture (veterinary)", "DPWH", "DILG only"], ans: 1 },{ q: "Alternative drug for praziquantel failure:", options: ["Bithionol", "Chloroquine", "Quinine", "Doxycycline"], ans: 0 },{ q: "Public health nurse's role in case finding includes:", options: ["Collect sputum from chronic coughers", "Organize mass deworming", "Treat without diagnosis", "Ignore symptoms"], ans: 0 }] }
         };
+        const extraFinal = [{ q: "Which Philippine region is highly endemic for paragonimiasis?", options: ["Metro Manila", "Cebu", "Samar & Leyte", "Palawan"], ans: 2 },{ q: "What is the lifespan of adult Paragonimus fluke in humans?", options: ["Days", "Months", "5–10 years", "Lifelong"], ans: 2 },{ q: "Cerebral paragonimiasis diagnosis is best confirmed by:", options: ["CSF eosinophilia + serology/imaging", "Sputum microscopy", "Blood culture", "Urinalysis"], ans: 0 },{ q: "Which of the following is NOT a typical clinical feature?", options: ["Rusty sputum", "Eosinophilia", "Hepatomegaly with ascites (common)", "Pleural effusion"], ans: 2 },{ q: "Cooking crabs at what temperature kills metacercariae?", options: ["40°C", "50°C", "≥70°C", "Any temperature"], ans: 2 },{ q: "Which lab finding is supportive but not diagnostic?", options: ["Peripheral eosinophilia", "Anemia", "Leukopenia", "Thrombocytosis"], ans: 0 },{ q: "What condition is known as 'endemic hemoptysis' in some areas?", options: ["TB", "Paragonimiasis", "Lung cancer", "Bronchiectasis"], ans: 1 },{ q: "In the Philippines, which crab species is a common vector?", options: ["Scylla serrata", "Sundathelpusa philippina", "Portunus pelagicus", "Varuna litterata"], ans: 1 },{ q: "First-line treatment failure may be due to:", options: ["Drug resistance rare; non-compliance", "Wrong diagnosis", "All of the above", "None"], ans: 2 },{ q: "Best way to prevent cerebral paragonimiasis is:", options: ["Early anti-helminthic treatment", "Surgery", "Anticonvulsants", "Corticosteroids"], ans: 0 }];
+        quizzes['final_quiz'] = { title: 'Final Comprehensive 50-Item Exam: Paragonimiasis', next: null, questions: [...quizzes['intro'].questions, ...quizzes['clinical'].questions, ...quizzes['complications'].questions, ...quizzes['prevention'].questions, ...extraFinal] };
 
-        // Extra final 10 questions (total 50 combines all previous + these)
-        const extraFinal = [
-            { q: "Which Philippine region is highly endemic for paragonimiasis?", options: ["Metro Manila", "Cebu", "Samar & Leyte", "Palawan"], ans: 2 },
-            { q: "What is the lifespan of adult Paragonimus fluke in humans?", options: ["Days", "Months", "5–10 years", "Lifelong"], ans: 2 },
-            { q: "Cerebral paragonimiasis diagnosis is best confirmed by:", options: ["CSF eosinophilia + serology/imaging", "Sputum microscopy", "Blood culture", "Urinalysis"], ans: 0 },
-            { q: "Which of the following is NOT a typical clinical feature?", options: ["Rusty sputum", "Eosinophilia", "Hepatomegaly with ascites (common)", "Pleural effusion"], ans: 2 },
-            { q: "Cooking crabs at what temperature kills metacercariae?", options: ["40°C", "50°C", "≥70°C", "Any temperature"], ans: 2 },
-            { q: "Which lab finding is supportive but not diagnostic?", options: ["Peripheral eosinophilia", "Anemia", "Leukopenia", "Thrombocytosis"], ans: 0 },
-            { q: "What condition is known as 'endemic hemoptysis' in some areas?", options: ["TB", "Paragonimiasis", "Lung cancer", "Bronchiectasis"], ans: 1 },
-            { q: "In the Philippines, which crab species is a common vector?", options: ["Scylla serrata", "Sundathelpusa philippina", "Portunus pelagicus", "Varuna litterata"], ans: 1 },
-            { q: "First-line treatment failure may be due to:", options: ["Drug resistance rare; non-compliance", "Wrong diagnosis", "All of the above", "None"], ans: 2 },
-            { q: "Best way to prevent cerebral paragonimiasis is:", options: ["Early anti-helminthic treatment", "Surgery", "Anticonvulsants", "Corticosteroids"], ans: 0 }
-        ];
-        
-        quizzes['final_quiz'] = {
-            title: 'Final Comprehensive 50-Item Exam: Paragonimiasis',
-            next: null,
-            questions: [...quizzes['intro'].questions, ...quizzes['clinical'].questions, ...quizzes['complications'].questions, ...quizzes['prevention'].questions, ...extraFinal]
-        };
-
+        // Global functions
         function unlockFirstSection() { if(!unlockedSections.includes('intro')) { unlockedSections.push('intro'); updateSidebarUI(); } showSection('intro'); }
-        function showSection(sectionId) {
-            if (!unlockedSections.includes(sectionId) && sectionId !== 'home') { alert("Please pass the quiz at the end of the previous section."); return; }
-            document.querySelectorAll('.content-section').forEach(el => { el.classList.add('hidden'); el.classList.remove('block'); });
-            document.getElementById(sectionId).classList.remove('hidden'); document.getElementById(sectionId).classList.add('block');
-            document.querySelectorAll('.nav-btn').forEach(btn => { btn.classList.remove('bg-theme-light', 'text-theme-dark', 'border-r-4', 'border-theme-dark'); btn.classList.add('text-slate-600'); });
-            const activeBtn = document.getElementById('btn-' + sectionId); if(activeBtn) { activeBtn.classList.remove('text-slate-600'); activeBtn.classList.add('bg-theme-light', 'text-theme-dark', 'border-r-4', 'border-theme-dark'); }
-            if(window.innerWidth < 768) { document.getElementById('sidebar').classList.add('hidden'); }
-            document.querySelector('main').scrollTop = 0;
-        }
-        function updateSidebarUI() {
-            ['home','intro','clinical','complications','prevention','final_quiz_sec'].forEach(sec => {
-                const btn = document.getElementById('btn-'+sec); if(!btn) return;
-                const lockIcon = btn.querySelector('.fa-lock'); const mainIcon = btn.querySelector('.nav-icon');
-                if(unlockedSections.includes(sec) || sec === 'home') { btn.classList.remove('locked-section'); if(lockIcon) lockIcon.classList.add('hidden'); if(mainIcon) mainIcon.classList.remove('hidden'); }
-                else { btn.classList.add('locked-section'); if(lockIcon) lockIcon.classList.remove('hidden'); if(mainIcon) mainIcon.classList.add('hidden'); }
-            });
-        }
-
+        function showSection(sectionId) { if (!unlockedSections.includes(sectionId) && sectionId !== 'home') { alert("Please pass the quiz at the end of the previous section."); return; } document.querySelectorAll('.content-section').forEach(el => el.classList.add('hidden')); document.getElementById(sectionId).classList.remove('hidden'); document.querySelectorAll('.nav-btn').forEach(btn => { btn.classList.remove('bg-theme-light', 'text-theme-dark', 'border-r-4', 'border-theme-dark'); btn.classList.add('text-slate-600'); }); const active = document.getElementById('btn-'+sectionId); if(active) active.classList.add('bg-theme-light','text-theme-dark','border-r-4','border-theme-dark'); if(window.innerWidth<768) document.getElementById('sidebar').classList.add('hidden'); document.querySelector('main').scrollTop=0; }
+        function updateSidebarUI() { ['home','intro','clinical','complications','prevention','final_quiz_sec'].forEach(sec=>{ const btn=document.getElementById('btn-'+sec); if(!btn) return; const lock=btn.querySelector('.fa-lock'), icon=btn.querySelector('.nav-icon'); if(unlockedSections.includes(sec)||sec==='home') { btn.classList.remove('locked-section'); if(lock) lock.classList.add('hidden'); if(icon) icon.classList.remove('hidden'); } else { btn.classList.add('locked-section'); if(lock) lock.classList.remove('hidden'); if(icon) icon.classList.add('hidden'); } }); }
         let currentQuizSection = null;
-        function openQuiz(sectionId) {
-            currentQuizSection = sectionId; const qData = quizzes[sectionId]; if(!qData) return;
-            document.getElementById('quiz-title').innerText = qData.title; const container = document.getElementById('quiz-questions-container'); container.innerHTML = '';
-            qData.questions.forEach((q,idx) => { let html = `<div class="bg-slate-50 p-4 rounded-xl border border-slate-200"><p class="font-bold text-slate-800 mb-3">${idx+1}. ${q.q}</p><div class="space-y-2">`;
-                q.options.forEach((opt,oIdx) => { html += `<label class="flex items-start space-x-3 p-3 rounded-lg border hover:border-cyan-600 cursor-pointer"><input type="radio" name="q${idx}" value="${oIdx}" class="form-radio text-cyan-600 h-5 w-5 mt-0.5"><span class="text-slate-700">${opt}</span></label>`; });
-                html += `</div></div>`; container.innerHTML += html; });
-            document.getElementById('quiz-submit-btn').classList.remove('hidden'); document.getElementById('quiz-result-container').classList.add('hidden'); document.getElementById('quiz-modal').classList.remove('hidden');
-        }
+        function openQuiz(sectionId) { currentQuizSection = sectionId; const qd = quizzes[sectionId]; if(!qd) return; document.getElementById('quiz-title').innerText = qd.title; const container = document.getElementById('quiz-questions-container'); container.innerHTML = ''; qd.questions.forEach((q,i)=>{ let html = `<div class="bg-slate-50 p-4 rounded-xl border border-slate-200"><p class="font-bold text-slate-800 mb-3">${i+1}. ${q.q}</p><div class="space-y-2">`; q.options.forEach((opt,oi)=>{ html+=`<label class="flex items-start space-x-3 p-3 rounded-lg border hover:border-cyan-600 cursor-pointer"><input type="radio" name="q${i}" value="${oi}" class="form-radio text-cyan-600 h-5 w-5 mt-0.5"><span class="text-slate-700">${opt}</span></label>`; }); html+=`</div></div>`; container.innerHTML+=html; }); document.getElementById('quiz-submit-btn').classList.remove('hidden'); document.getElementById('quiz-result-container').classList.add('hidden'); document.getElementById('quiz-modal').classList.remove('hidden'); }
         function closeQuiz() { document.getElementById('quiz-modal').classList.add('hidden'); }
-        function submitQuiz() {
-            const qData = quizzes[currentQuizSection]; let score = 0;
-            for(let i=0; i<qData.questions.length; i++) { const sel = document.querySelector(`input[name="q${i}"]:checked`); if(sel && parseInt(sel.value) === qData.questions[i].ans) score++; }
-            const percent = (score / qData.questions.length) * 100; const resultDiv = document.getElementById('quiz-result-container'); const submitBtn = document.getElementById('quiz-submit-btn'); submitBtn.classList.add('hidden'); resultDiv.classList.remove('hidden');
-            if(percent >= 80) {
-                if(currentQuizSection === 'final_quiz') { resultDiv.innerHTML = `<div class="text-amber-500 mb-4"><i class="fa-solid fa-trophy text-6xl"></i></div><h3 class="text-3xl font-black text-slate-800">Mastered!</h3><p class="text-xl font-bold">Score ${score}/${qData.questions.length} (${percent}%)</p><button onclick="closeQuiz()" class="mt-6 w-full bg-slate-800 text-white font-black py-4 rounded-xl">Close Exam</button>`; return; }
-                if(qData.next && !unlockedSections.includes(qData.next)) { unlockedSections.push(qData.next); updateSidebarUI(); }
-                resultDiv.innerHTML = `<div class="text-emerald-500 mb-4"><i class="fa-solid fa-circle-check text-6xl"></i></div><h3 class="text-3xl font-black">Passed!</h3><p>${score}/${qData.questions.length} (${percent}%)</p><button onclick="closeQuiz(); showSection('${qData.next}')" class="mt-6 w-full bg-cyan-600 text-white font-black py-4 rounded-xl">Unlock Next Section</button>`;
-            } else { resultDiv.innerHTML = `<div class="text-red-500 mb-4"><i class="fa-solid fa-circle-xmark text-6xl"></i></div><h3 class="text-3xl font-black">Try Again</h3><p>${score}/${qData.questions.length} (${percent}%) - 80% needed</p><button onclick="openQuiz('${currentQuizSection}')" class="mt-6 w-full bg-slate-200 text-slate-800 py-4 rounded-xl">Retake Quiz</button>`; }
-        }
+        function submitQuiz() { const qd = quizzes[currentQuizSection]; let score=0; for(let i=0;i<qd.questions.length;i++){ const sel = document.querySelector(`input[name="q${i}"]:checked`); if(sel && parseInt(sel.value)===qd.questions[i].ans) score++; } const percent = (score/qd.questions.length)*100; const resultDiv = document.getElementById('quiz-result-container'); const submitBtn = document.getElementById('quiz-submit-btn'); submitBtn.classList.add('hidden'); resultDiv.classList.remove('hidden'); if(percent>=80){ if(currentQuizSection==='final_quiz'){ resultDiv.innerHTML=`<div class="text-amber-500 mb-4"><i class="fa-solid fa-trophy text-6xl"></i></div><h3 class="text-3xl font-black text-slate-800">Mastered!</h3><p class="text-xl font-bold">Score ${score}/${qd.questions.length} (${percent}%)</p><button onclick="closeQuiz()" class="mt-6 w-full bg-slate-800 text-white font-black py-4 rounded-xl">Close Exam</button>`; return; } if(qd.next && !unlockedSections.includes(qd.next)){ unlockedSections.push(qd.next); updateSidebarUI(); } resultDiv.innerHTML = `<div class="text-emerald-500 mb-4"><i class="fa-solid fa-circle-check text-6xl"></i></div><h3 class="text-3xl font-black">Passed!</h3><p>${score}/${qd.questions.length} (${percent}%)</p><button onclick="closeQuiz(); showSection('${qd.next}')" class="mt-6 w-full bg-cyan-600 text-white font-black py-4 rounded-xl">Unlock Next Section</button>`; } else { resultDiv.innerHTML = `<div class="text-red-500 mb-4"><i class="fa-solid fa-circle-xmark text-6xl"></i></div><h3 class="text-3xl font-black">Try Again</h3><p>${score}/${qd.questions.length} (${percent}%) - need 80%</p><button onclick="openQuiz('${currentQuizSection}')" class="mt-6 w-full bg-slate-200 text-slate-800 py-4 rounded-xl">Retake Quiz</button>`; } }
         function toggleMobileMenu() { const side = document.getElementById('sidebar'); side.classList.toggle('hidden'); if(!side.classList.contains('hidden')) side.classList.add('flex','absolute','h-full','z-50'); else side.classList.remove('flex','absolute','h-full','z-50'); }
         let recallModeActive = false;
-        function toggleRecallMode() { recallModeActive = !recallModeActive; const toggle = document.getElementById('recall-toggle'); const knob = document.getElementById('recall-knob'); const texts = document.querySelectorAll('.reveal-text'); if(recallModeActive) { toggle.classList.remove('bg-slate-300'); toggle.classList.add('bg-theme-dark'); knob.classList.add('translate-x-6'); document.body.classList.add('recall-mode'); texts.forEach(el=>el.classList.remove('revealed')); } else { toggle.classList.add('bg-slate-300'); toggle.classList.remove('bg-theme-dark'); knob.classList.remove('translate-x-6'); document.body.classList.remove('recall-mode'); } }
-        document.addEventListener('DOMContentLoaded', () => { document.querySelectorAll('.reveal-text').forEach(item => { item.addEventListener('click', function() { if(recallModeActive) this.classList.toggle('revealed'); }); }); updateSidebarUI(); });
+        function toggleRecallMode() { recallModeActive = !recallModeActive; const toggle = document.getElementById('recall-toggle'); const knob = document.getElementById('recall-knob'); const texts = document.querySelectorAll('.reveal-text'); if(recallModeActive){ toggle.classList.remove('bg-slate-300'); toggle.classList.add('bg-theme-dark'); knob.classList.add('translate-x-6'); document.body.classList.add('recall-mode'); texts.forEach(el=>el.classList.remove('revealed')); } else { toggle.classList.add('bg-slate-300'); toggle.classList.remove('bg-theme-dark'); knob.classList.remove('translate-x-6'); document.body.classList.remove('recall-mode'); } }
+        // Flip card fix: toggle class on click/tap
+        function initFlipCard() {
+            const flipCard = document.getElementById('lifecycleFlipCard');
+            if(flipCard) {
+                flipCard.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    this.classList.toggle('flipped');
+                });
+            }
+        }
+        document.addEventListener('DOMContentLoaded', () => { 
+            initFlipCard();
+            document.querySelectorAll('.reveal-text').forEach(item => { item.addEventListener('click', function(e) { if(recallModeActive) this.classList.toggle('revealed'); }); }); 
+            updateSidebarUI(); 
+        });
     </script>
 </body>
 </html>
